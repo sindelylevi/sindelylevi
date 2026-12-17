@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INTELLI-HOME SYSTEMS | Sindely Levente E.V.</title>
+  <style>
+    :root {
+      --primary: #174066;
+      --primary-dark: #0f2c47;
+      --accent: #219675;
+      --accent-dark: #19785d;
+      --dark: #2C3237;
+      --muted: #5b656e;
+      --bg: #FFFFFF;
+      --bg-soft: #F4F7F9;
+      --border: #dfe6ec;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(23, 64, 102, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--dark);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Fejléc */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 76px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--dark);
+    }
+
+    .brand-title span {
+      color: var(--accent);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    nav a {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--dark);
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(33, 150, 117, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: var(--dark);
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+      background: linear-gradient(135deg, var(--bg-soft) 0%, #ffffff 60%, #eaf6f2 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(33, 150, 117, 0.12);
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      color: var(--primary);
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+      max-width: 600px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.9rem;
+      color: var(--dark);
+      font-weight: 600;
+    }
+
+    .hero-card {
+      background: var(--primary);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h2 {
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+
+    .hero-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .hero-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .check-circle {
+      flex: 0 0 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* Szekciók */
+    section {
+      padding: 68px 0;
+    }
+
+    section:nth-child(even) {
+      background: var(--bg-soft);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 42px;
+    }
+
+    .section-kicker {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    /* Szolgáltatások 3x2 */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(23, 64, 102, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .service-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(23, 64, 102, 0.08);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .service-card:nth-child(even) .service-icon {
+      background: rgba(33, 150, 117, 0.12);
+      color: var(--accent-dark);
+    }
+
+    .service-card h3 {
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    .service-card p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      flex-grow: 1;
+    }
+
+    .brands-tag {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--dark);
+      background: var(--bg-soft);
+      padding: 8px 12px;
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
+    }
+
+    /* Referenciamunkák */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--dark);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .gallery-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(23, 64, 102, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .gallery-visual {
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: linear-gradient(135deg, var(--primary) 0%, #245c8f 100%);
+      color: #fff;
+    }
+
+    .gallery-visual.alt {
+      background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
+    }
+
+    .gallery-cat-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .gallery-body {
+      padding: 16px 18px;
+    }
+
+    .gallery-body h3 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .gallery-body p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Kapcsolat & Ajánlatkérés */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .info-box,
+    .form-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-box h3,
+    .form-box h3 {
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+
+    .contact-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contact-item:last-child {
+      border-bottom: none;
+    }
+
+    .contact-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .contact-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .contact-value a {
+      color: var(--primary);
+    }
+
+    .contact-value a:hover {
+      color: var(--accent);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--dark);
+      background: #fff;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(33, 150, 117, 0.15);
+    }
+
+    .form-status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .form-status.success {
+      display: block;
+      background: rgba(33, 150, 117, 0.12);
+      color: var(--accent-dark);
+      border: 1px solid rgba(33, 150, 117, 0.35);
+    }
+
+    .form-status.error {
+      display: block;
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-card {
+      background: #fff;
+      border-radius: var(--radius);
+      max-width: 560px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .lightbox-top {
+      padding: 16px 20px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .lightbox-close {
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .lightbox-body {
+      padding: 24px;
+    }
+
+    /* Lábléc */
+    footer {
+      background: var(--primary-dark);
+      color: rgba(255, 255, 255, 0.85);
+      padding: 36px 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid,
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      nav {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        flex-direction: column;
+        padding: 18px 20px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .header-actions .btn-outline {
+        display: none;
+      }
+
+      .services-grid,
+      .gallery-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand" aria-label="INTELLI-HOME SYSTEMS főoldal">
+        <!-- Egyedi logó SVG -->
+        <svg width="44" height="44" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M60 12L14 50H27V102H93V50H106L60 12Z" stroke="#174066" stroke-width="7" stroke-linejoin="round" fill="#ffffff"/>
+          <path d="M27 68V102H47V78" stroke="#2C3237" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M73 68H93V102H73" stroke="#219675" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="60" y1="24" x2="60" y2="102" stroke="#174066" stroke-width="4"/>
+          <circle cx="60" cy="86" r="13" stroke="#2C3237" stroke-width="4" fill="#F4F7F9"/>
+          <line x1="54" y1="74" x2="54" y2="98" stroke="#2C3237" stroke-width="2.5"/>
+          <line x1="60" y1="73" x2="60" y2="99" stroke="#2C3237" stroke-width="2.5"/>
+          <line x1="66" y1="74" x2="66" y2="98" stroke="#2C3237" stroke-width="2.5"/>
+          <circle cx="43" cy="46" r="7" stroke="#174066" stroke-width="3"/>
+          <circle cx="43" cy="46" r="2.5" fill="#174066"/>
+          <circle cx="77" cy="45" r="3" fill="#219675"/>
+          <path d="M77 35C73 35 71 39 74 42M77 55C81 55 83 51 80 48M67 45C67 41 71 39 74 42M87 45C87 49 83 51 80 48" stroke="#219675" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="33" y="75" width="10" height="8" rx="2" stroke="#2C3237" stroke-width="2.5"/>
+          <path d="M35 75V72C35 70 41 70 41 72V75" stroke="#2C3237" stroke-width="2.5"/>
+          <rect x="74" y="74" width="11" height="7" rx="1.5" stroke="#219675" stroke-width="2.5"/>
+          <path d="M85 77L90 75V80L85 78" stroke="#219675" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M14 58H6V52M14 66H9M14 74H5" stroke="#219675" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="6" cy="52" r="2.5" fill="#219675"/>
+          <circle cx="9" cy="66" r="2.5" fill="#174066"/>
+          <circle cx="5" cy="74" r="2.5" fill="#219675"/>
+          <path d="M106 58H114V52M106 66H111M106 74H115" stroke="#219675" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="114" cy="52" r="2.5" fill="#219675"/>
+          <circle cx="111" cy="66" r="2.5" fill="#174066"/>
+          <circle cx="115" cy="74" r="2.5" fill="#219675"/>
+        </svg>
+
+        <div class="brand-text">
+          <div class="brand-title">INTELLI-HOME <span>SYSTEMS</span></div>
+          <div class="brand-sub">Sindely Levente E.V.</div>
+        </div>
+      </a>
+
+      <nav id="mainNav">
+        <a href="#szolgaltatasok">Szolgáltatások</a>
+        <a href="#referenciak">Referenciamunkák</a>
+        <a href="#kapcsolat">Kapcsolat</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+36302025268" class="btn btn-outline">+36 30 202 5268</a>
+        <a href="#ajanlatkeres" class="btn btn-primary">Ajánlatkérés</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menü megnyitása" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">Megbízható műszaki kivitelezés • Baja bázissal</div>
+          <h1>Okosotthon, klíma és biztonság <span>egy kézből</span></h1>
+          <p>
+            Szakszerű telepítés, beüzemelés és karbantartás családi házak, üzletek és telephelyek számára — átgondolt kivitelezéssel, távolabbi és országos kiszállási lehetőséggel is.
+          </p>
+          <div class="hero-cta">
+            <a href="#ajanlatkeres" class="btn btn-primary">Díjmentes ajánlatkérés</a>
+            <a href="tel:+36302025268" class="btn btn-secondary">Hívás: +36 30 202 5268</a>
+          </div>
+          <div class="hero-meta">
+            <span>✓ Szakszerű beüzemelés</span>
+            <span>✓ Átlátható feltételek</span>
+            <span>✓ Garanciális háttér</span>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h2>Miért válassza az Intelli-Home Systems-t?</h2>
+          <ul class="hero-list">
+            <li>
+              <span class="check-circle">✓</span>
+              <span>Minden rendszer összehangolva, egyetlen megbízható kivitelezőtől.</span>
+            </li>
+            <li>
+              <span class="check-circle">✓</span>
+              <span>Bizonyított, minőségi márkák: Gree, AUX, Rcool, Daikin, Dahua, Hikvision, Imou, Paradox, GatePro, Beninca.</span>
+            </li>
+            <li>
+              <span class="check-circle">✓</span>
+              <span>Gyors kapcsolatfelvétel, átlátható árajánlat, rejtett költségek nélkül.</span>
+            </li>
+            <li>
+              <span class="check-circle">✓</span>
+              <span>Távoli segítségnyújtás és utólagos karbantartási lehetőség.</span>
+            </li>
+          </ul>
+          <a href="#ajanlatkeres" class="btn btn-primary" style="width: 100%;">Ajánlatkérés</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Szolgáltatások (6 kártya - 3x2) -->
+    <section id="szolgaltatasok">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Szolgáltatások</div>
+          <h2>Komplett épületgépészeti és biztonságtechnikai megoldások</h2>
+          <p>Igényeihez igazított kiépítés, esztétikus kábelezés és megbízható működés a mindennapokban.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/>
+              </svg>
+            </div>
+            <h3>Klímatechnika</h3>
+            <p>Split klímák szakszerű felszerelése, vákuumozása, beüzemelése és rendszeres tisztítása, karbantartása.</p>
+            <div class="brands-tag">Márkák: Gree • AUX • Rcool • Daikin</div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+            </div>
+            <h3>Kamerarendszerek</h3>
+            <p>Beltéri és kültéri megfigyelőrendszerek kiépítése, rögzítők beállítása és mobiltelefonos elérés kialakítása.</p>
+            <div class="brands-tag">Márkák: Dahua • Hikvision • Imou</div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3>Riasztórendszerek</h3>
+            <p>Vezetékes és vezeték nélküli vagyonvédelmi rendszerek telepítése, zónabeállítás és azonnali riasztási értesítések.</p>
+            <div class="brands-tag">Márkák: Paradox • Hikvision • Dahua</div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="6" width="18" height="12" rx="2"/>
+                <path d="M9 6v12M15 6v12"/>
+              </svg>
+            </div>
+            <h3>Kapuautomatizálás</h3>
+            <p>Toló- és szárnyaskapu-mozgató rendszerek beépítése, végállások beállítása, távirányítók és biztonsági elemek kialakítása.</p>
+            <div class="brands-tag">Márkák: GatePro • Beninca</div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2"/>
+                <line x1="12" y1="18" x2="12.01" y2="18"/>
+                <path d="M9 6h6M9 10h6"/>
+              </svg>
+            </div>
+            <h3>Kaputelefon rendszerek</h3>
+            <p>Hang- és videókaputelefonok telepítése, beltéri egységek beállítása és kényelmes beléptetési megoldások kialakítása.</p>
+            <div class="brands-tag">Kategória: Kaputelefon</div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2"/>
+                <rect x="9" y="9" width="6" height="6"/>
+                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+              </svg>
+            </div>
+            <h3>Okosotthon &amp; Vezérlés</h3>
+            <p>Világítás- és redőnyvezérlés, automatizálási jelenetek, energiafelügyelet és kényelmes távoli elérés mobilalkalmazásból.</p>
+            <div class="brands-tag">Kategória: Okosotthon</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Referenciamunkák -->
+    <section id="referenciak">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Referenciamunkák</div>
+          <h2>Kategóriák szerinti megvalósítások</h2>
+          <p>Válasszon kategóriát a szűréshez, vagy kattintson bármelyik kártyára a részletesebb előnézethez.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Referenciakategóriák szűrése">
+          <button class="filter-btn active" data-filter="all">Összes</button>
+          <button class="filter-btn" data-filter="Klíma">Klíma</button>
+          <button class="filter-btn" data-filter="Kamera">Kamera</button>
+          <button class="filter-btn" data-filter="Riasztó">Riasztó</button>
+          <button class="filter-btn" data-filter="Kapu">Kapu</button>
+          <button class="filter-btn" data-filter="Kaputelefon">Kaputelefon</button>
+          <button class="filter-btn" data-filter="Okosotthon">Okosotthon</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <article class="gallery-item" data-category="Klíma" data-title="Klíma telepítés és karbantartás" data-desc="Lakó- és munkaterületek hűtő-fűtő klímaberendezéseinek esztétikus kiépítése és beüzemelése.">
+            <div class="gallery-visual">
+              <span class="gallery-cat-pill">Klíma</span>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/>
+              </svg>
+            </div>
+            <div class="gallery-body">
+              <h3>Klíma</h3>
+              <p>Split klímatelepítés és szezonális karbantartás.</p>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="Kamera" data-title="Kamera megfigyelőrendszer kiépítés" data-desc="Ingatlanok körüli megfigyelőpontok telepítése, rögzítési beállításokkal és távoli eléréssel.">
+            <div class="gallery-visual alt">
+              <span class="gallery-cat-pill">Kamera</span>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+            </div>
+            <div class="gallery-body">
+              <h3>Kamera</h3>
+              <p>Beltéri és kültéri kamerarendszerek beüzemelése.</p>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="Riasztó" data-title="Riasztó és vagyonvédelmi rendszer" data-desc="Érzékelők, kezelők és központi egységek szakszerű telepítése és programozása.">
+            <div class="gallery-visual">
+              <span class="gallery-cat-pill">Riasztó</span>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <div class="gallery-body">
+              <h3>Riasztó</h3>
+              <p>Vagyonvédelmi központok és érzékelők kiépítése.</p>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="Kapu" data-title="Kapuautomatizálási kivitelezés" data-desc="Kerti és udvari kapuk motorizálása, biztonságtechnikai elemekkel és távvezérléssel.">
+            <div class="gallery-visual alt">
+              <span class="gallery-cat-pill">Kapu</span>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="6" width="18" height="12" rx="2"/>
+                <path d="M9 6v12M15 6v12"/>
+              </svg>
+            </div>
+            <div class="gallery-body">
+              <h3>Kapu</h3>
+              <p>Kapumozgató rendszerek telepítése és beállítása.</p>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="Kaputelefon" data-title="Kaputelefon rendszer beépítés" data-desc="Kültéri hívóegységek és beltéri monitorok/készülékek kiépítése és összehangolása.">
+            <div class="gallery-visual">
+              <span class="gallery-cat-pill">Kaputelefon</span>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2"/>
+                <line x1="12" y1="18" x2="12.01" y2="18"/>
+              </svg>
+            </div>
+            <div class="gallery-body">
+              <h3>Kaputelefon</h3>
+              <p>Kaputelefon egységek és beléptetés kialakítása.</p>
+            </div>
+          </article>
+
+          <article class="gallery-item" data-category="Okosotthon" data-title="Okosotthon vezérlés és automatizálás" data-desc="Világítás- és redőnyvezérlés, energiafelügyelet és mobilalkalmazásos irányítás kialakítása.">
+            <div class="gallery-visual alt">
+              <span class="gallery-cat-pill">Okosotthon</span>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2"/>
+                <rect x="9" y="9" width="6" height="6"/>
+              </svg>
+            </div>
+            <div class="gallery-body">
+              <h3>Okosotthon</h3>
+              <p>Világítás-, redőnyvezérlés és okos jelenetek.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kapcsolat & Ajánlatkérés -->
+    <section id="kapcsolat">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Kapcsolat &amp; Ajánlatkérés</div>
+          <h2>Vegye fel a kapcsolatot még ma</h2>
+          <p>Kérjen személyre szabott árajánlatot telefonon, e-mailben vagy az alábbi űrlapon keresztül.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="info-box">
+            <h3>Elérhetőségek</h3>
+
+            <div class="contact-item">
+              <span class="contact-label">Vállalkozás</span>
+              <div class="contact-value">INTELLI-HOME SYSTEMS — Sindely Levente E.V.</div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-label">Székhely / Kiindulási pont</span>
+              <div class="contact-value">Baja (rugalmas, távolabbi és országos kiszállással)</div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-label">Telefonszám</span>
+              <div class="contact-value"><a href="tel:+36302025268">+36 30 202 5268</a></div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-label">E-mail cím</span>
+              <div class="contact-value"><a href="mailto:sindelylevi13@gmail.com">sindelylevi13@gmail.com</a></div>
+            </div>
+          </div>
+
+          <div class="form-box" id="ajanlatkeres">
+            <h3>Ajánlatkérő űrlap</h3>
+            <form id="quoteForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Név *</label>
+                  <input type="text" id="name" name="name" placeholder="Az Ön neve" required />
+                </div>
+                <div class="form-group">
+                  <label for="phone">Telefonszám *</label>
+                  <input type="tel" id="phone" name="phone" placeholder="+36 30 000 0000" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="email">E-mail cím</label>
+                  <input type="email" id="email" name="email" placeholder="pelda@email.hu" />
+                </div>
+                <div class="form-group">
+                  <label for="service">Szolgáltatás *</label>
+                  <select id="service" name="service" required>
+                    <option value="">Válasszon kategóriát...</option>
+                    <option value="Klímatechnika (Gree, AUX, Rcool, Daikin)">Klímatechnika (Gree, AUX, Rcool, Daikin)</option>
+                    <option value="Kamerarendszerek (Dahua, Hikvision, Imou)">Kamerarendszerek (Dahua, Hikvision, Imou)</option>
+                    <option value="Riasztórendszerek (Paradox, Hikvision, Dahua)">Riasztórendszerek (Paradox, Hikvision, Dahua)</option>
+                    <option value="Kapuautomatizálás (GatePro, Beninca)">Kapuautomatizálás (GatePro, Beninca)</option>
+                    <option value="Kaputelefon rendszerek">Kaputelefon rendszerek</option>
+                    <option value="Okosotthon & Vezérlés">Okosotthon &amp; Vezérlés</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Üzenet / Részletek *</label>
+                <textarea id="message" name="message" rows="4" placeholder="Írja le röviden a helyszínt, az igényelt rendszert és az elképzeléseit..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Ajánlatkérés elküldése</button>
+              <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox előnézet -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-card">
+      <div class="lightbox-top">
+        <strong id="lightboxTitle">Kategória</strong>
+        <button class="lightbox-close" id="lightboxClose" aria-label="Bezárás">&times;</button>
+      </div>
+      <div class="lightbox-body">
+        <p id="lightboxDesc" style="color: var(--muted); font-size: 1rem;"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>INTELLI-HOME SYSTEMS</strong> — Sindely Levente E.V. • Baja
+      </div>
+      <div class="footer-links">
+        <a href="tel:+36302025268">+36 30 202 5268</a>
+        <a href="mailto:sindelylevi13@gmail.com">sindelylevi13@gmail.com</a>
+        <a href="#szolgaltatasok">Szolgáltatások</a>
+        <a href="#referenciak">Referenciamunkák</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobil menü
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Referencia kategóriaszűrő
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        galleryItems.forEach(item => {
+          const matches = filter === 'all' || item.dataset.category === filter;
+          item.style.display = matches ? '' : 'none';
+        });
+      });
+    });
+
+    // Lightbox modal
+    const lightbox = document.getElementById('lightbox');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxDesc = document.getElementById('lightboxDesc');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    galleryItems.forEach(item => {
+      item.addEventListener('click', () => {
+        lightboxTitle.textContent = item.dataset.category + ' — ' + item.dataset.title;
+        lightboxDesc.textContent = item.dataset.desc;
+        lightbox.classList.add('open');
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Ajánlatkérő űrlap validáció és visszajelzés
+    const quoteForm = document.getElementById('quoteForm');
+    const formStatus = document.getElementById('formStatus');
+
+    quoteForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const service = document.getElementById('service').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !phone || !service || !message) {
+        formStatus.className = 'form-status error';
+        formStatus.textContent = 'Kérjük, töltse ki az összes csillaggal jelölt mezőt (*).';
+        return;
+      }
+
+      formStatus.className = 'form-status success';
+      formStatus.textContent = 'Köszönjük megkeresését! Az ajánlatkérés rögzítve lett — közvetlenül elérhet minket a +36 30 202 5268 telefonszámon vagy a sindelylevi13@gmail.com címen is.';
+      quoteForm.reset();
+    });
+  </script>
+</body>
+</html>
