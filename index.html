@@ -769,7 +769,7 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="badge">Megbízható műszaki kivitelezés • Baja bázissal</div>
+          <div class="badge">Megbízható műszaki kivitelezés</div>
           <h1>Okosotthon, klíma és biztonság <span>egy kézből</span></h1>
           <p>
             Szakszerű telepítés, beüzemelés és karbantartás családi házak, üzletek és telephelyek számára — átgondolt kivitelezéssel, távolabbi és országos kiszállási lehetőséggel is.
@@ -1036,26 +1036,31 @@
 
           <div class="form-box" id="ajanlatkeres">
             <h3>Ajánlatkérő űrlap</h3>
-            <form id="quoteForm" novalidate>
+            <form id="quoteForm" action="https://formsubmit.co/sindelylevi13@gmail.com" method="POST">
+              <!-- FormSubmit beállítások -->
+              <input type="hidden" name="_subject" value="Új ajánlatkérés - INTELLI-HOME SYSTEMS" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="hidden" name="_captcha" value="false" />
+
               <div class="form-row">
                 <div class="form-group">
                   <label for="name">Név *</label>
-                  <input type="text" id="name" name="name" placeholder="Az Ön neve" required />
+                  <input type="text" id="name" name="Név" placeholder="Az Ön neve" required />
                 </div>
                 <div class="form-group">
                   <label for="phone">Telefonszám *</label>
-                  <input type="tel" id="phone" name="phone" placeholder="+36 30 000 0000" required />
+                  <input type="tel" id="phone" name="Telefonszám" placeholder="+36 30 000 0000" required />
                 </div>
               </div>
 
               <div class="form-row">
                 <div class="form-group">
                   <label for="email">E-mail cím</label>
-                  <input type="email" id="email" name="email" placeholder="pelda@email.hu" />
+                  <input type="email" id="email" name="E-mail" placeholder="pelda@email.hu" />
                 </div>
                 <div class="form-group">
                   <label for="service">Szolgáltatás *</label>
-                  <select id="service" name="service" required>
+                  <select id="service" name="Szolgáltatás" required>
                     <option value="">Válasszon kategóriát...</option>
                     <option value="Klímatechnika (Gree, AUX, Rcool, Daikin)">Klímatechnika (Gree, AUX, Rcool, Daikin)</option>
                     <option value="Kamerarendszerek (Dahua, Hikvision, Imou)">Kamerarendszerek (Dahua, Hikvision, Imou)</option>
@@ -1069,7 +1074,7 @@
 
               <div class="form-group">
                 <label for="message">Üzenet / Részletek *</label>
-                <textarea id="message" name="message" rows="4" placeholder="Írja le röviden a helyszínt, az igényelt rendszert és az elképzeléseit..." required></textarea>
+                <textarea id="message" name="Üzenet" rows="4" placeholder="Írja le röviden a helyszínt, az igényelt rendszert és az elképzeléseit..." required></textarea>
               </div>
 
               <button type="submit" class="btn btn-primary" style="width: 100%;">Ajánlatkérés elküldése</button>
@@ -1167,29 +1172,6 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeLightbox();
-    });
-
-    // Ajánlatkérő űrlap validáció és visszajelzés
-    const quoteForm = document.getElementById('quoteForm');
-    const formStatus = document.getElementById('formStatus');
-
-    quoteForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      const name = document.getElementById('name').value.trim();
-      const phone = document.getElementById('phone').value.trim();
-      const service = document.getElementById('service').value.trim();
-      const message = document.getElementById('message').value.trim();
-
-      if (!name || !phone || !service || !message) {
-        formStatus.className = 'form-status error';
-        formStatus.textContent = 'Kérjük, töltse ki az összes csillaggal jelölt mezőt (*).';
-        return;
-      }
-
-      formStatus.className = 'form-status success';
-      formStatus.textContent = 'Köszönjük megkeresését! Az ajánlatkérés rögzítve lett — közvetlenül elérhet minket a +36 30 202 5268 telefonszámon vagy a sindelylevi13@gmail.com címen is.';
-      quoteForm.reset();
     });
   </script>
 </body>
