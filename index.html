@@ -132,8 +132,13 @@
       transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .btn:hover {
+    .btn:hover:not(:disabled) {
       transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.7;
+      cursor: wait;
     }
 
     .btn-primary {
@@ -142,7 +147,7 @@
       box-shadow: 0 6px 18px rgba(33, 150, 117, 0.25);
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: var(--accent-dark);
     }
 
@@ -151,7 +156,7 @@
       color: #fff;
     }
 
-    .btn-secondary:hover {
+    .btn-secondary:hover:not(:disabled) {
       background: var(--primary-dark);
     }
 
@@ -161,7 +166,7 @@
       border: 1.5px solid var(--border);
     }
 
-    .btn-outline:hover {
+    .btn-outline:hover:not(:disabled) {
       border-color: var(--primary);
     }
 
@@ -545,6 +550,49 @@
       outline: none;
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(33, 150, 117, 0.15);
+    }
+
+    /* Visszajelzés az űrlap alatt */
+    .form-status {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-status.success {
+      display: flex;
+      background: rgba(33, 150, 117, 0.12);
+      color: var(--accent-dark);
+      border: 1.5px solid rgba(33, 150, 117, 0.45);
+    }
+
+    .form-status.error {
+      display: flex;
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1.5px solid #fecaca;
+    }
+
+    .status-icon {
+      flex: 0 0 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .form-status.error .status-icon {
+      background: #dc2626;
     }
 
     /* Lightbox galéria */
@@ -1030,7 +1078,12 @@
                 <textarea id="message" name="Üzenet" rows="4" placeholder="Írja le röviden a helyszínt, az igényelt rendszert és az elképzeléseit..." required></textarea>
               </div>
 
-              <button type="submit" class="btn btn-primary" style="width: 100%;">Ajánlatkérés elküldése</button>
+              <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%;">Ajánlatkérés elküldése</button>
+
+              <div id="formStatus" class="form-status" role="status" aria-live="polite">
+                <span class="status-icon" id="statusIcon">✓</span>
+                <span id="statusText">Az űrlapot sikeresen elküldtük!</span>
+              </div>
             </form>
           </div>
         </div>
@@ -1171,6 +1224,54 @@
       if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowLeft') updatePhoto(currentIndex - 1);
       if (e.key === 'ArrowRight') updatePhoto(currentIndex + 1);
+    });
+
+    // Űrlap küldés zöld pipás visszajelzéssel
+    const quoteForm = document.getElementById('quoteForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const formStatus = document.getElementById('formStatus');
+    const statusIcon = document.getElementById('statusIcon');
+    const statusText = document.getElementById('statusText');
+
+    function showStatus(type, icon, message) {
+      formStatus.className = `form-status ${type}`;
+      statusIcon.textContent = icon;
+      statusText.textContent = message;
+    }
+
+    quoteForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Küldés folyamatban...';
+      formStatus.className = 'form-status';
+
+      const formData = new FormData(quoteForm);
+      const payload = Object.fromEntries(formData.entries());
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/sindelylevi13@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok && (data.success === 'true' || data.success === true || !('success' in data))) {
+          showStatus('success', '✓', 'Az űrlapot sikeresen elküldtük! Hamarosan felvesszük Önnel a kapcsolatot.');
+          quoteForm.reset();
+        } else {
+          showStatus('error', '!', 'Nem sikerült elküldeni az űrlapot. Kérjük, próbálja újra vagy hívjon minket telefonon.');
+        }
+      } catch (err) {
+        showStatus('error', '!', 'Hálózati hiba történt a küldés során. Ellenőrizze az internetkapcsolatot, vagy hívjon minket.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Ajánlatkérés elküldése';
+      }
     });
   </script>
 </body>
